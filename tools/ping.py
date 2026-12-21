@@ -137,7 +137,12 @@ def summarize(started, rows, args, nonce_hex: str) -> None:
     if not rows:
         return
     if not args.listen:
-        print(f"最初の応答まで: {(rows[0][0] - started).total_seconds():.2f} 秒")
+        # 鍵があれば検算の通ったものだけを数える (前の nonce への応答の残りを除くため)
+        first = next((r for r in rows if r[4] == "yes"), None) if args.key else rows[0]
+        if first is None:
+            print("最初の応答まで: (検算の通った応答なし)")
+        else:
+            print(f"最初の応答まで: {(first[0] - started).total_seconds():.2f} 秒")
     rssi = [r[3] for r in rows]
     print(
         f"RSSI: 平均 {statistics.mean(rssi):.1f} / 最小 {min(rssi)} / 最大 {max(rssi)} / "

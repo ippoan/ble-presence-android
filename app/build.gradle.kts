@@ -9,6 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "org.ippoan.blepresence"
+        applicationIdSuffix = ".acl" // 試験用: 既存の試作アプリと並べて入れる
         minSdk = 31
         targetSdk = 34
         versionCode = 1

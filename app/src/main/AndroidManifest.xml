@@ -9,6 +9,8 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <!-- 試験用 (AclBeacon): ACTION_ACL_CONNECTED の受信と bondState -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <application
         android:allowBackup="false"
@@ -30,5 +32,15 @@
         <receiver
             android:name=".RequestReceiver"
             android:exported="false" />
+
+        <!-- 送り主の Bluetooth プロセスは system UID ではないので exported が要る。
+             この action は OS だけが送れる -->
+        <receiver
+            android:name=".AclBeacon"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -9,6 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "org.ippoan.blepresence"
+        applicationIdSuffix = ".finder" // 試験用: ほかの試作と並べて入れる
         minSdk = 31
         targetSdk = 34
         versionCode = 1
